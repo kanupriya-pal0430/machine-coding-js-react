@@ -1,18 +1,16 @@
-// memoize: same arguments again? Return the saved result
 function memoize(fn) {
-  const cache = new Map();
-
-  return function (...args) {
-    const key = JSON.stringify(args); // [5] -> "[5]"
-    if (!cache.has(key)) cache.set(key, fn(...args)); // first time: calculate
-    return cache.get(key);
+  const cache = {};
+  return (...args) => {
+    const key = JSON.stringify(args);
+    if (!(key in cache)) cache[key] = fn(...args);
+    return cache[key];
   };
 }
 
-// Test
 const square = memoize((n) => {
-  console.log("calculating", n);
+  console.log("calculating");
   return n * n;
 });
-console.log(square(5));
-console.log(square(5)); // not calculated again
+
+console.log(square(5)); // calculating, 25
+console.log(square(5)); // 25
