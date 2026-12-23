@@ -263,11 +263,18 @@ const wow = {
   "output": []
 };
 
+// Files listed here do not show in the sidebar
+const removed = ["sleep-fetch-timeout"];
+
 const build = (group, ext, list) =>
-  list.map(([file, title, say, tryIt, ask = [], section], i) => {
-    const name = `${String(i + 1).padStart(2, "0")}-${file}`;
-    return { id: `${group}/${name}`, path: `./${group}/${name}.${ext}`, n: i + 1, title, say, tryIt, ask, section, wow: wow[group][i] };
-  });
+  list
+    .map(([file, title, say, tryIt, ask = [], section], i) => {
+      const name = `${String(i + 1).padStart(2, "0")}-${file}`;
+      return { id: `${group}/${name}`, path: `./${group}/${name}.${ext}`, n: i + 1, title, say, tryIt, ask, section, wow: wow[group][i], file };
+    })
+    .filter((q) => !removed.includes(q.file))
+    .map((q, i) => ({ ...q, n: i + 1 }));
+
 
 export const groups = {
   react: { label: "React", list: build("react", "jsx", react) },
