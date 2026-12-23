@@ -1,22 +1,16 @@
-// Debounce: run fn only after the calls STOP for "delay" ms
 function debounce(fn, delay) {
-  let timer; // shared by every call (closure)
-
+  let timer; 
   function debounced(...args) {
-    clearTimeout(timer); // cancel the previous call
-    timer = setTimeout(() => fn.apply(this, args), delay); // start a new wait
+    clearTimeout(timer); 
+    timer = setTimeout(() => fn.apply(this, args), delay);
   }
-
   return debounced;
 }
 
-// Test: fake typing, one new letter every 100ms
 const search = debounce((text) => console.log("API call:", text), 300);
 
-["r", "re", "rea", "reac", "react"].forEach((text, i) => {
-  setTimeout(() => {
-    console.log("typed:", text);
-    search(text);
-  }, i * 100);
-});
-// Letters come faster than 300ms, so only "react" reaches the API
+setTimeout(() => search("r"), 0);
+setTimeout(() => search("re"), 100);
+setTimeout(() => search("rea"), 200);
+setTimeout(() => search("reac"), 300);
+setTimeout(() => search("react"), 400);
