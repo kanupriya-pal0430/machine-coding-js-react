@@ -1,4 +1,3 @@
-// Event emitter: save functions by event name, call them on emit
 class EventEmitter {
   events = {}; // { login: [fn1, fn2] }
 
