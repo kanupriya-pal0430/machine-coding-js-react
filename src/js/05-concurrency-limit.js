@@ -1,25 +1,29 @@
-async function runWithLimit(tasks, limit) {
-  const result = [];
-  let next = 0;
+async function runWithLimit(tasks,limit){
+    let next=0;
+    let workers=[];
+    let result=[];
 
-  const worker = async () => {
-    while (next < tasks.length) {
-      const i = next++;
-      result[i] = await tasks[i](); 
+    const worker=async()=>{
+        while(next<tasks.length){
+     const id=next++;
+     result[id]= await tasks[id]();
+        }
     }
-  };
 
-  await Promise.all(Array.from({ length: limit }, worker));
-  return result;
+    for(let i=0;i<limit;i++){
+        workers.push(worker())
+    }
+
+    await Promise.all(workers);
+    return result;
 }
 
-const makeTask = (name) => () =>
-  new Promise((resolve) => {
-    console.log("start", name);
-    setTimeout(() => {
-      console.log("end", name);
-      resolve(name);
-    }, 300);
-  });
+const task=(namet)=>()=>new Promise((resolve)=>{
+    console.log("start",namet);
+    setTimeout(()=>{
+     console.log("end",namet)
+     resolve(namet)
+    },100)
+})
 
-runWithLimit(["A", "B", "C", "D", "E"].map(makeTask), 2).then(console.log);
+runWithLimit(["A","B","C","D","E","F"].map(task),2)
